@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+      <div class="container">
+        <div class="nav__left">
+          <!-- mobile hamburger (we'll style + wire it later) -->
+          <button class="nav__hamburger" aria-label="Open menu" >
+            <img src="./assets/icon-menu.svg" alt="menu" />
+          </button>
+
+          <!-- logo -->
+          <a href="#" class="nav__logo">
+            <img src="./assets/logo.svg" alt="sneakers" />
+          </a>
+
+          <!-- desktop links -->
+          <nav class="nav__links" aria-label="Primary">
+            <a href="#" class="is-active">Collections</a>
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+          </nav>
+        </div>
+
+        <!-- right-side actions -->
+        <div class="nav__actions">
+          <button class="nav__cart" aria-label="Cart">
+            <img src="./assets/icon-cart.svg" alt="cart" />
+            <span class="nav__badge" hidden>0</span>
+          </button>
+
+          <!-- Cart Dropdown -->
+          <div class="cart-dropdown" hidden>
+            <h4>Cart</h4>
+
+            <!-- Empty state -->
+            <div class="cart-dropdown__content empty">
+              <p>Your cart is empty.</p>
+            </div>
+
+            <!-- Filled state -->
+            <div class="cart-dropdown__content filled" hidden>
+              <div class="cart-item">
+                <img
+                  src="assets/image-product-1-thumbnail.jpg"
+                  alt="Product thumbnail"
+                  class="cart-item__img"
+                />
+                <div class="cart-item__details">
+                  <p>Fall Limited Edition Sneakers</p>
+                  <p>
+                    $125.00 x <span class="cart-item__quantity">1</span>
+                    <strong class="cart-item__total">$125.00</strong>
+                  </p>
+                </div>
+                <button class="cart-item__delete">
+                  <img src="assets/icon-delete.svg" alt="Delete" />
+                </button>
+              </div>
+              <button class="checkout-btn">Checkout</button>
+            </div>
+          </div>
+
+          <img
+            class="nav__avatar"
+            src="./assets/image-avatar.png"
+            alt="Your profile"
+          />
+        </div>
+      </div>
+
+      <div class="overlay"></div>
+
+      <!-- mobile drawer menu (hidden for now; we’ll style + toggle later) -->
+      <nav class="mobile-menu">
+        <button class="mobile-menu__close" aria-label="Close menu">
+          <img src="./assets/icon-close.svg" alt="close" />
+        </button>
+        <a href="#" class="is-active">Collections</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main class="product">
+      <!-- Left: Product Images -->
+      <div class="product__gallery">
+        <img
+          src="./assets/image-product-1.jpg"
+          alt="Product main"
+          class="product__image"
+        />
+
+        <button class="gallery__nav gallery__prev" aria-label="Previous" hidden>
+          <img src="./assets/icon-previous.svg" alt="prev" />
+        </button>
+        <button class="gallery__nav gallery__next" aria-label="Next" hidden>
+          <img src="./assets/icon-next.svg" alt="next" />
+        </button>
+
+        <div class="product__thumbnails">
+          <img
+            src="./assets/image-product-1-thumbnail.jpg"
+            alt="Thumbnail 1"
+            class="thumbnail is-active"
+          />
+          <img
+            src="./assets/image-product-2-thumbnail.jpg"
+            alt="Thumbnail 2"
+            class="thumbnail"
+          />
+          <img
+            src="./assets/image-product-3-thumbnail.jpg"
+            alt="Thumbnail 3"
+            class="thumbnail"
+          />
+          <img
+            src="./assets/image-product-4-thumbnail.jpg"
+            alt="Thumbnail 4"
+            class="thumbnail"
+          />
+        </div>
+      </div>
+
+      <!-- Right: Product Info -->
+      <div class="product__info">
+        <h2 class="product__company">Sneaker Company</h2>
+        <h1 class="product__title">Fall Limited Edition <br> Sneakers</h1>
+        <p class="product__description">
+          These low-profile sneakers are your perfect casual wear  <br>companion.
+          Featuring a durable rubber outer sole, they’ll <br> withstand everything
+          the weather can offer.
+        </p>
+
+        <div class="product__price">
+          <div class="current-price">
+            <span class="new-price">$125.00</span>
+            <span class="discount">50%</span>
+          </div>
+          <span class="old-price">$250.00</span>
+        </div>
+
+        <div class="quan-cart">
+          <!-- Quantity and Add to Cart -->
+          <div class="quantity">
+            <button class="minus">
+              <img src="./assets/icon-minus.svg" alt="Minus" />
+            </button>
+            <span class="quantity__number">0</span>
+            <button class="plus">
+              <img src="./assets/icon-plus.svg" alt="Plus" />
+            </button>
+          </div>
+
+          <button class="add-to-cart">
+            <img src="./assets/icon-cart.svg" alt="Cart icon" />
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </main>
+    <!-- Lightbox overlay -->
+    <div class="lightbox hidden">
+      <div class="lightbox__overlay"></div>
+
+      <div class="lightbox__content">
+        <button class="lightbox__close">&times;</button>
+
+        <!-- Main big image -->
+        <img
+          src="assets/image-product-1.jpg"
+          alt="Product"
+          class="lightbox__main"
+        />
+
+        <!-- Controls -->
+        <button class="lightbox__prev">
+          <img src="./assets/icon-previous.svg" alt="previous" />
+        </button>
+        <button class="lightbox__next">
+          <img src="./assets/icon-next.svg" alt="next" />
+        </button>
+
+        <!-- Thumbnails -->
+        <div class="lightbox__thumbs">
+          <img
+            src="assets/image-product-1-thumbnail.jpg"
+            data-index="0"
+            alt="thumb 1"
+            class="active"
+          />
+          <img
+            src="assets/image-product-2-thumbnail.jpg"
+            data-index="1"
+            alt="thumb 2"
+          />
+          <img
+            src="assets/image-product-3-thumbnail.jpg"
+            data-index="2"
+            alt="thumb 3"
+          />
+          <img
+            src="assets/image-product-4-thumbnail.jpg"
+            data-index="3"
+            alt="thumb 4"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" aria-live="polite" aria-atomic="true">
+      Item added to cart ✅
+    </div>
+  </body>
+</html>
